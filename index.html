@@ -14,12 +14,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Readex+Pro:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0b1120;--paper:#141c2e;--ink:#eef1f8;--muted:#a3abc2;--line:#26304a;--soft:#1c2540;
---gold:#d4a437;--ok:#52d28e;--bad:#ff8b7d;--qr:#7ee2b8;--c:#4f46e5;--cd:#312e81;--cl:#a5b4fc;
+--gold:#d4a437;--ok:#52d28e;--bad:#ff8b7d;--qr:#7ee2b8;--c:#1d4ed8;--cd:#1e3a8a;--cl:#93c5fd;
 --f:"Readex Pro",system-ui,sans-serif;--far:"Amiri",serif;
 --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='white' stroke-opacity='.16' stroke-width='1.3'%3E%3Crect x='18' y='18' width='28' height='28'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E")}
-body.b1{--c:#4f46e5;--cd:#312e81;--cl:#a5b4fc}
+body.b1{--c:#1d4ed8;--cd:#1e3a8a;--cl:#93c5fd}
 body.b2{--c:#0891b2;--cd:#164e63;--cl:#67e8f9}
-body.home{--c:#4f46e5;--cd:#1e1b4b;--cl:#a5b4fc}
+body.home{--c:#1d4ed8;--cd:#172554;--cl:#93c5fd}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip}
@@ -139,7 +139,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 </div></header>
 <main id="app"></main>
 <footer><div class="wrap" id="foot"></div></footer>
-<script src="data.js?v=4"></script>
+<script src="data.js?v=5"></script>
 <script>
 /* ---------- settings ---------- */
 const PASS=70;
@@ -167,11 +167,11 @@ AU.addEventListener('timeupdate',()=>{if(!isFinite(AU.duration))return;const [a,
 ['play','pause','loadedmetadata'].forEach(ev=>AU.addEventListener(ev,audUI));
 const SUPPORT='https://www.paypal.com/ncp/payment/WK5HG42TYSCLJ';
 const BOOK=[null,
- {c:'#4f46e5',d:'#312e81',ar:'ثَلاثَةُ الأُصُولِ',so:'Saddexda Aasaas',en:'Thalāthat al-Uṣūl',fr:'Thalāthat al-Uṣūl',k:{so:'Caqiido',en:'ʿAqīdah (belief)',fr:'ʿAqīda (croyance)'},
+ {c:'#1d4ed8',d:'#1e3a8a',ar:'ثَلاثَةُ الأُصُولِ',so:'Saddexda Aasaas',en:'Thalāthat al-Uṣūl',fr:'Thalāthat al-Uṣūl',k:{so:'Caqiido',en:'ʿAqīdah (belief)',fr:'ʿAqīda (croyance)'},
   by:'محمد بن عبد الوهاب (ت ١٢٠٦هـ)',sso:'Saddexda aasaas ee qof kasta waa inuu ogaado: Rabbigaa, diintaada iyo Nabigaa ﷺ.',sen:'The three principles every Muslim must know: your Lord, your religion and your Prophet ﷺ.',sfr:'Les trois fondements que tout musulman doit connaître : ton Seigneur, ta religion et ton Prophète ﷺ.'},
  {c:'#0891b2',d:'#164e63',ar:'سَفِينَةُ النَّجَا',so:'Safiinatun-Najaa',en:'Safīnat an-Najā',fr:'Safīnat an-Najā',k:{so:'Fiqhi Shaafici',en:'Shāfiʿī fiqh',fr:'Fiqh chaféite'},
   by:'سالم بن سمير الحضرمي (ت ١٢٧١هـ)',sso:'Fiqhiga cibaadada madhabka Shaaficiga: daahirnimo, salaad, janaaso, sako iyo soon.',sen:'Shāfiʿī fiqh of worship: purification, prayer, funerals, zakah and fasting.',sfr:'Le fiqh chaféite de l’adoration : purification, prière, funérailles, zakat et jeûne.'}];
-const TC=['#4f46e5','#0891b2','#7c3aed','#0d9488','#db2777','#2563eb','#ea580c','#16a34a','#9333ea','#0284c7','#c026d3','#ca8a04'];
+const TC=['#1d4ed8','#0891b2','#0369a1','#0d9488','#db2777','#2563eb','#ea580c','#16a34a','#0e7490','#0284c7','#b91c1c','#ca8a04'];
 const T={
  so:{home:'Hoyga',prog:'Horumarka',lessons:'Casharro',lesson:'Cashar',start:'Bilow',locked:'Xidhan',done:'Waa la dhammeeyay',
   mt:'Matanka',xp:'Sharaxaad',voc:'Erayo',test:'Imtixaan',tap:'Taabo kaadh kasta si aad u aragto macnaha.',
