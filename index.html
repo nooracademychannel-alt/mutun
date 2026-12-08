@@ -133,6 +133,21 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 @media print{header,footer,.tabs,.row,.sup,.about{display:none!important}body{background:#fff}.cert{border-color:#b8922e}}
 .src{font-size:.8rem;color:#c9a227;opacity:.85;margin-bottom:.7rem;padding-bottom:.5rem;border-bottom:1px solid rgba(201,162,39,.25)}
 .card.aud{padding:12px 14px;margin-bottom:14px}.ap{display:flex;align-items:center;gap:10px;margin:8px 0 4px}.ap .pp{width:46px;height:46px;border-radius:50%;border:0;background:#c9a227;color:#14213d;font-size:1.2rem;cursor:pointer;flex:none}.ap .bar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;cursor:pointer}.ap .bar i{display:block;height:100%;width:0;background:#c9a227}.ap .tm{font-size:.8rem;min-width:84px;text-align:right;font-variant-numeric:tabular-nums}.apb{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.apb .btn.on{background:#c9a227;color:#14213d}.audsrc{font-size:.75rem;color:var(--muted,#9aa4bf);text-decoration:underline}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:20px}
+.stat{display:flex;gap:12px;align-items:center;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:12px 14px}
+.stat .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none}
+.stat b{display:block;font-size:24px;line-height:1.15}.stat span{font-size:13px;opacity:.92}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:22px}
+.pg{text-align:start}.pg h3{margin-bottom:14px}
+.wkc{display:flex;gap:8px;align-items:stretch;height:160px}
+.wkc>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
+.wkc i{display:block;width:100%;max-width:40px;border-radius:8px 8px 4px 4px;background:var(--c)}
+.wkc .t i{background:var(--gold)}.wkc b{font-size:12px;min-height:1.2em}.wkc small{font-size:11px;color:var(--muted);white-space:nowrap}
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.heat i{aspect-ratio:1;border-radius:6px}.heat i.t{outline:2px solid var(--gold);outline-offset:1px}
+.legend{display:flex;gap:5px;align-items:center;font-size:12px;color:var(--muted);margin-top:12px}.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+details.pb{border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-top:10px}details.pb summary{cursor:pointer;font-weight:600;display:flex;gap:10px;align-items:center;list-style:none}details.pb summary::-webkit-details-marker{display:none}details.pb summary:after{content:'▾';color:var(--muted)}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block;flex:none}
+.ptab{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}.ptab td{padding:8px 6px;border-top:1px solid var(--line)}.ptab td:last-child{text-align:end;white-space:nowrap}.okc{color:#22c55e;font-weight:600}
 </style>
 </head>
 <body class="home">
@@ -232,6 +247,37 @@ const T={
 const KEY='noor-mutun-v1';
 let S=Object.assign({lang:'so',pass:{},all:false,name:'',mem:false,notr:false},JSON.parse(localStorage.getItem(KEY)||'{}'));
 const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const PT={so:{sub:'Waxbarashadaada oo kooban',wk:'XP toddobaadkan',act:'maalmo firfircoon: {n}',st:'Maalmood xidhiidh ah',ls:'Casharro la dhammeeyay',avg:'Celceliska dhibcaha',l7:'7-dii maalmood ee u dambeeyay',l4:'4-tii toddobaad ee u dambeeyay',less:'Yar',met:'Hadafka waa la gaadhay',tbl:'Casharrada iyo dhibcaha imtixaanka',nt:'Lama qaadan',hint:'Cashar cusub +10 · jawaab sax ah +5 · imtixaan la gudbay +30 · hadafka maalintii 40 XP',today:'Maanta',days:['Axad','Isniin','Talaado','Arbaco','Khamiis','Jimce','Sabti']},
+en:{sub:'Your learning at a glance',wk:'XP this week',act:'{n} active days',st:'Day streak',ls:'Lessons completed',avg:'Average score',l7:'Last 7 days',l4:'Last 4 weeks',less:'Less',met:'Goal met',tbl:'Lessons and test scores',nt:'Not taken',hint:'New lesson +10 · correct answer +5 · test passed +30 · daily goal 40 XP',today:'Today',days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']},
+fr:{sub:"Votre apprentissage en un coup d'œil",wk:'XP cette semaine',act:'{n} jours actifs',st:"Jours d'affilée",ls:'Leçons terminées',avg:'Score moyen',l7:'7 derniers jours',l4:'4 dernières semaines',less:'Moins',met:'Objectif atteint',tbl:'Leçons et scores des tests',nt:'Pas encore passé',hint:'Nouvelle leçon +10 · bonne réponse +5 · test réussi +30 · objectif quotidien 40 XP',today:"Aujourd'hui",days:['dim','lun','mar','mer','jeu','ven','sam']},
+ar:{sub:'تعلّمك في لمحة',wk:'نقاط هذا الأسبوع',act:'{n} أيام نشطة',st:'أيام متتالية',ls:'دروس مكتملة',avg:'متوسط الدرجات',l7:'آخر ٧ أيام',l4:'آخر ٤ أسابيع',less:'أقل',met:'تحقّق الهدف',tbl:'الدروس ودرجات الاختبارات',nt:'لم يُختبر بعد',hint:'درس جديد +10 · إجابة صحيحة +5 · نجاح في الاختبار +30 · هدف اليوم 40 نقطة',today:'اليوم',days:['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']}};
+const pt=k=>(PT[S.lang]||PT.en)[k];
+S.log=S.log||{};S.seen=S.seen||{};const GOAL=40;
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dAgo=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d};
+const xpOn=d=>S.log[dk(d)]||0;
+function addXP(n){const k=dk(new Date());S.log[k]=(S.log[k]||0)+n;const ks=Object.keys(S.log).sort();while(ks.length>120)delete S.log[ks.shift()];save()}
+function streak(){let s=0,i=xpOn(dAgo(0))>0?0:1;while(xpOn(dAgo(i))>0){s++;i++}return s}
+function progStats(){const bs=BOOK.map((_,b)=>b).filter(b=>b&&L(b).length);let n=0,d=0,sum=0,cnt=0;
+ bs.forEach(b=>L(b).forEach((_,i)=>{n++;if(done(b,i))d++;const s=S.pass[b+'-'+i];if(s!=null){sum+=s;cnt++}}));
+ const wk=[...Array(7)].reduce((a,_,i)=>a+xpOn(dAgo(i)),0),act=[...Array(7)].filter((_,i)=>xpOn(dAgo(i))>0).length;
+ return {bs,n,d,avg:cnt?Math.round(sum/cnt):0,wk,act}}
+function vProgNew(books){document.body.className='home';const P=progStats();
+ const shade=v=>v<=0?'var(--soft)':`color-mix(in srgb,var(--c) ${Math.min(100,25+Math.round(v/GOAL*75))}%,var(--paper))`;
+ const w=[...Array(7)].map((_,i)=>dAgo(6-i)),mx=Math.max(GOAL,...w.map(xpOn));
+ const week=`<div class="wkc">${w.map((d,i)=>`<div class="${i===6?'t':''}"><b>${xpOn(d)||''}</b><i style="height:${Math.max(3,xpOn(d)/mx*100)}%"></i><small>${i===6?pt('today'):pt('days')[d.getDay()]}</small></div>`).join('')}</div>`;
+ const ds=[...Array(28)].map((_,i)=>dAgo(27-i));
+ const heat=`<div class="heat">${ds.map((d,i)=>`<i class="${i===27?'t':''}" style="background:${shade(xpOn(d))}" title="${dk(d)}: ${xpOn(d)} XP"></i>`).join('')}</div><div class="legend">${pt('less')} <i style="background:var(--soft)"></i><i style="background:${shade(GOAL*.2)}"></i><i style="background:${shade(GOAL*.6)}"></i><i style="background:${shade(GOAL)}"></i> ${pt('met')}</div>`;
+ const tbl=P.bs.map(b=>{const B=BOOK[b],n=L(b).length,d=nDone(b);return `<details class="pb"${b===P.bs[0]?' open':''}><summary><span class="sw" style="background:${B.c}"></span><span style="flex:1">${bk(B,'')}</span><b>${d}/${n}</b></summary><table class="ptab"><tbody>${L(b).map((l,i)=>{const s=S.pass[b+'-'+i];return `<tr><td><a href="#/b/${b}/${i}" style="text-decoration:none"><b>${i+1}.</b> ${esc(lt(l))}</a></td><td>${s!=null?`<span class="${s>=PASS?'okc':''}">${s}%${s>=PASS?' ✓':''}</span>`:open_(b,i)?`<span style="color:var(--muted)">${pt('nt')}</span>`:'🔒'}</td></tr>`}).join('')}</tbody></table></details>`}).join('');
+ const stat=(e,bg,v,l)=>`<div class="stat"><span class="ic" style="background:${bg}">${e}</span><div><b>${v}</b><span>${l}</span></div></div>`;
+ return `<section class="hero"><div class="wrap"><h1>${t('prog')}</h1><p>${pt('sub')}</p><div class="stats">
+  ${stat('⚡','#f59e0b',P.wk,pt('wk')+' · '+pt('act').replace('{n}',P.act))}${stat('🔥','#ef4444',streak(),pt('st'))}${stat('📖','#0ea5e9',P.d+'/'+P.n,pt('ls'))}${stat('🎯','#22c55e',P.avg+'%',pt('avg'))}</div></div></section>
+ <section class="band"><div class="wrap"><div class="books">${books}</div>
+ <div class="two"><div class="card pg"><h3>${pt('l7')}</h3>${week}</div><div class="card pg"><h3>${pt('l4')}</h3>${heat}</div></div>
+ <div class="card pg" style="margin-top:18px"><h3>${pt('tbl')}</h3>${tbl}</div>
+ <p style="color:var(--muted);font-size:14px;margin:14px 4px 0">${pt('hint')}</p>
+ <div class="row" style="margin-top:24px"><button class="btn ghost" id="all">${S.all?'✓ ':''}${t('openAll')}</button><button class="btn ghost" id="reset">${t('reset')}</button></div>${supBox()}</div></section>`}
+
 const t=k=>T[S.lang][k];
 const LI=()=>({so:0,en:1,fr:2,ar:3})[S.lang];const isAR=()=>S.lang==='ar';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -289,7 +335,7 @@ function makeQuiz(b,i){const l=L(b)[i],li=LI(),qa=isAR()&&!l.noar,allW=L(b).flat
 let Q=null;
 function startQuiz(b,i){Q={b,i,qs:makeQuiz(b,i),n:0,right:0,ans:false};drawQ()}
 function drawQ(){const el=$('#quiz');if(!el)return;const {qs,n}=Q;
- if(n>=qs.length){const p=Math.round(Q.right/qs.length*100),k=Q.b+'-'+Q.i;S.pass[k]=Math.max(S.pass[k]||0,p);save();
+ if(n>=qs.length){const p=Math.round(Q.right/qs.length*100),k=Q.b+'-'+Q.i;if(p>=PASS&&(S.pass[k]||0)<PASS)addXP(30);S.pass[k]=Math.max(S.pass[k]||0,p);save();
   const ok=p>=PASS,nx=Q.i+1<L(Q.b).length;
   el.innerHTML=`<div class="card result q"><p>${t('score')}</p><div class="score">${p}%</div><p>${Q.right} / ${qs.length}</p><h2 style="margin:10px 0">${ok?'🎉 ':''}${ok?t('pass'):t('fail')}</h2>
   <div class="row" style="justify-content:center"><button class="btn ghost" id="again">${t('again')}</button>${ok&&nx?`<a class="btn" href="#/b/${Q.b}/${Q.i+1}">${t('nextL')} →</a>`:`<a class="btn" href="#/b/${Q.b}">${t('back')}</a>`}</div></div>`;
@@ -301,15 +347,12 @@ function drawQ(){const el=$('#quiz');if(!el)return;const {qs,n}=Q;
  <div class="card">${prompt?`<p class="qp">${prompt}</p>`:''}<div class="qs ${q.ar||q.sar?'':q.qa?'arq':'lat'}">${s}</div>
  <div class="opts">${q.o.map(o=>`<button class="opt" data-o="${esc(o)}">${q.ar?`<span class="ar">${esc(o)}</span>`:esc(o)}</button>`).join('')}</div><div class="fb" id="fb"></div>
  <div class="row" style="justify-content:flex-end;margin-bottom:0"><button class="btn" id="nx" hidden>${t('next')} →</button></div></div></div>`;
- el.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{if(Q.ans)return;Q.ans=true;const ok=btn.dataset.o===q.a;if(ok)Q.right++;
+ el.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{if(Q.ans)return;Q.ans=true;const ok=btn.dataset.o===q.a;if(ok){Q.right++;addXP(5)}
   el.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.o===q.a)x.classList.add('ok')});if(!ok)btn.classList.add('bad');
   const fb=$('#fb');fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=ok?t('ok'):t('bad')+(q.ar?`<span class="ar" style="font-size:22px">${esc(q.a)}</span>`:esc(q.a));
   const nx=$('#nx');nx.hidden=false;nx.focus();nx.onclick=()=>{Q.n++;Q.ans=false;drawQ()}})}
 /* ---------- progress & certificate ---------- */
-function vProg(){document.body.className='home';
- return `<section class="hero"><div class="wrap"><h1>${t('prog')}</h1></div></section><section class="band"><div class="wrap">
- <div class="books">${[1,2].map(b=>{const n=L(b).length,d=nDone(b);return bookCard(b,n&&d===n?`<span class="btn white" style="margin-top:12px" data-cert="${b}">🏅 ${t('certT')}</span>`:'')}).join('')}</div>
- <div class="row" style="margin-top:30px"><button class="btn ghost" id="all">${S.all?'✓ ':''}${t('openAll')}</button><button class="btn ghost" id="reset">${t('reset')}</button></div>${supBox()}</div></section>`}
+function vProg(){return vProgNew([1,2].map(b=>{const n=L(b).length,d=nDone(b);return bookCard(b,n&&d===n?`<span class="btn white" style="margin-top:12px" data-cert="${b}">🏅 ${t('certT')}</span>`:'')}).join(''))}
 function vCert(b){document.body.className='b'+b;const B=BOOK[b],n=L(b).length,ok=n&&nDone(b)===n;
  if(!ok)return `<section class="band"><div class="wrap"><div class="card" style="text-align:center">${t('certLock')}</div></div></section>`;
  const d=new Date();
@@ -326,6 +369,7 @@ function route(){document.querySelectorAll('.modal').forEach(x=>x.remove());cons
  $('#app').innerHTML=isAR()?h.replace(/[→←]/g,c=>c==='→'?'←':'→'):h;nav();
  document.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>{TAB=x.dataset.tab;route();scrollTo({top:0,behavior:'smooth'})});
  document.querySelectorAll('[data-cert]').forEach(x=>x.onclick=e=>{e.preventDefault();location.hash='#/cert/'+x.dataset.cert});
+ if(p[0]==='b'&&p[2]&&document.querySelector('[data-tab]')){const k=p[1]+'-'+p[2];if(!S.seen[k]){S.seen[k]=1;addXP(10)}}
  if($('#quiz'))startQuiz(+p[1],+p[2]);
  {const m=location.hash.match(/#\/b\/(\d+)\/(\d+)/),on=$('#ap');
   if(on){const b=+m[1],i=+m[2];if(AP.b!==b||AP.i!==i){AU.pause();AP.b=b;AP.i=i;AP.n=0;if(AU.dataset.b==String(b)&&isFinite(AU.duration))AU.currentTime=audClip(b,i)[0]}
@@ -337,7 +381,7 @@ function route(){document.querySelectorAll('.modal').forEach(x=>x.remove());cons
  const trt=$('#trt');if(trt)trt.onclick=()=>{S.notr=!S.notr;save();route()};
  const sg=$('#segs');if(sg)sg.onclick=e=>{const k=e.target.closest('.k');if(k&&S.mem)k.classList.toggle('show')};
  const a=$('#all');if(a)a.onclick=()=>{S.all=!S.all;save();route()};
- const r=$('#reset');if(r)r.onclick=()=>{if(confirm(t('resetQ'))){S.pass={};S.all=false;save();route()}};
+ const r=$('#reset');if(r)r.onclick=()=>{if(confirm(t('resetQ'))){S.pass={};S.all=false;S.log={};S.seen={};save();route()}};
  const nm=$('#nm');if(nm)nm.oninput=()=>{S.name=nm.value;save();$('#cn').textContent=nm.value||'—'}}
 let last='';
 addEventListener('hashchange',()=>{const h=location.hash.split('/').slice(0,4).join('/');if(h!==last){TAB='mt';last=h}route();scrollTo(0,0)});
