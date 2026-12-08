@@ -293,7 +293,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random(
 /* ---------- views ---------- */
 function nav(){const h=location.hash;$('#nav').innerHTML=`<a href="#/" class="${h==='#/prog'?'':'on'}">${t('home')}</a><a href="#/prog" class="${h==='#/prog'?'on':''}">${t('prog')}</a>`;
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));document.documentElement.lang=S.lang;document.documentElement.dir=isAR()?'rtl':'ltr';
- $('#foot').innerHTML=`Noor Academy · ${esc(t('note'))}`}
+ $('#foot').innerHTML=`© 2026 Noor Academy · ${esc(t('note'))}`}
 function ytBox(){const x=YTT[S.lang]||YTT.en;return `<div class="sup yt"><span class="h" style="color:#ff3355">▶</span><div><h2>${x[0]}</h2><p>${x[1]}</p></div><a class="btn" style="--c:#e00b2f;--cd:#8f0720" href="${YT}" target="_blank" rel="noopener">▶ ${x[2]}</a></div>`}
 function supBox(){return ytBox()+(SUPPORT?`<div class="sup"><span class="h">❤</span><div><h2>${t('supT')}</h2><p>${t('supP')}</p></div><a class="btn gold" href="${SUPPORT}" target="_blank" rel="noopener">${t('supB')}</a></div>`:'')}
 function bookCard(b,extra){const B=BOOK[b],n=L(b).length,d=nDone(b);
