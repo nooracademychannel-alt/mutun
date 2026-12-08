@@ -125,6 +125,7 @@ a.tile:hover{transform:translateY(-3px);border-color:var(--tc)}
 .cert p{font-size:19px;margin:8px 0}
 .sup{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px 20px;margin-top:30px}
 .sup .h{font-size:30px;color:var(--bad)}.sup div{flex:1}.sup h2{font-size:19px}.sup p{margin:4px 0 0;color:var(--muted)}
+.sup.yt{border-color:#5a2030}
 .about{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px 20px;margin-top:22px;color:var(--muted);font-size:15px}.about h2{font-size:18px;color:var(--ink);margin-bottom:6px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--paper);border:1px solid var(--cl);padding:10px 18px;border-radius:14px;z-index:60}
 footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:14px;text-align:center}
@@ -168,6 +169,8 @@ function audToggle(){if(!AU.paused){AU.pause();return audUI()}
 AU.addEventListener('timeupdate',()=>{if(!isFinite(AU.duration))return;const [a,z]=audClip(AP.b,AP.i);
  if(AU.currentTime>=z){if(AP.rep){AP.n++;AU.currentTime=a;AU.play()}else{AU.pause();AU.currentTime=a}}audUI()});
 ['play','pause','loadedmetadata'].forEach(ev=>AU.addEventListener(ev,audUI));
+const YT='https://www.youtube.com/channel/UCB8PP97CE9jc82782WshZMA?sub_confirmation=1';
+const YTT={en:['Subscribe to Noor Academy on YouTube','Watch our lessons on YouTube. Subscribe and turn on the bell so you never miss a new lesson.','Subscribe'],so:['Ku biir Noor Academy ee YouTube-ka','Casharradayada ka daawo YouTube. Subscribe garee oo gambaleelka 🔔 shid si aanad cashar cusub u seegin.','Subscribe'],ar:['اشترك في قناة أكاديمية نور على يوتيوب','شاهد دروسنا على يوتيوب. اشترك وفعّل الجرس 🔔 حتى لا يفوتك درس جديد.','اشترك'],fr:['Abonnez-vous à Noor Academy sur YouTube','Regardez nos cours sur YouTube. Abonnez-vous et activez la cloche 🔔 pour ne manquer aucune nouvelle leçon.',"S'abonner"]};
 const SUPPORT='https://www.paypal.com/ncp/payment/WK5HG42TYSCLJ';
 const BOOK=[null,
  {c:'#1d4ed8',d:'#1e3a8a',ar:'ثَلاثَةُ الأُصُولِ',so:'Saddexda Aasaas',en:'Thalāthat al-Uṣūl',fr:'Thalāthat al-Uṣūl',k:{so:'Caqiido',en:'ʿAqīdah (belief)',fr:'ʿAqīda (croyance)',ar:'العقيدة'},sar:'الأصول الثلاثة التي يجب على كل مسلم معرفتها: ربك، ودينك، ونبيك ﷺ.',
@@ -245,7 +248,8 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random(
 function nav(){const h=location.hash;$('#nav').innerHTML=`<a href="#/" class="${h==='#/prog'?'':'on'}">${t('home')}</a><a href="#/prog" class="${h==='#/prog'?'on':''}">${t('prog')}</a>`;
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));document.documentElement.lang=S.lang;document.documentElement.dir=isAR()?'rtl':'ltr';
  $('#foot').innerHTML=`Noor Academy · ${esc(t('note'))}`}
-function supBox(){return SUPPORT?`<div class="sup"><span class="h">❤</span><div><h2>${t('supT')}</h2><p>${t('supP')}</p></div><a class="btn gold" href="${SUPPORT}" target="_blank" rel="noopener">${t('supB')}</a></div>`:''}
+function ytBox(){const x=YTT[S.lang]||YTT.en;return `<div class="sup yt"><span class="h" style="color:#ff3355">▶</span><div><h2>${x[0]}</h2><p>${x[1]}</p></div><a class="btn" style="--c:#e00b2f;--cd:#8f0720" href="${YT}" target="_blank" rel="noopener">▶ ${x[2]}</a></div>`}
+function supBox(){return ytBox()+(SUPPORT?`<div class="sup"><span class="h">❤</span><div><h2>${t('supT')}</h2><p>${t('supP')}</p></div><a class="btn gold" href="${SUPPORT}" target="_blank" rel="noopener">${t('supB')}</a></div>`:'')}
 function bookCard(b,extra){const B=BOOK[b],n=L(b).length,d=nDone(b);
  return `<a class="book" href="#/b/${b}" style="--bc:${B.c};--bd:${B.d}"><span class="spine"></span><div class="no">${B.k[S.lang]}</div><div class="t ar">${B.ar}</div><h3>${bk(B,'')}</h3><p>${bk(B,'s')}</p><div class="by ar">${B.by}</div>
   <div class="foot"><div class="pbar"><i style="width:${n?d/n*100:0}%"></i></div><b>${d}/${n}</b></div>${extra||''}</a>`}
