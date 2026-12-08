@@ -106,6 +106,9 @@ a.tile:hover{transform:translateY(-3px);border-color:var(--tc)}
 .qs{font-family:var(--far);font-size:28px;direction:rtl;text-align:center;line-height:1.9;margin:6px 0 14px}
 .qs .gap{display:inline-block;min-width:80px;border-bottom:3px dashed var(--gold);margin:0 4px}
 .qs.lat{font-family:var(--f);direction:ltr;font-size:21px;line-height:1.5}
+.qs.arq{font-family:var(--f);direction:rtl;font-size:22px;line-height:1.7}
+[dir=rtl] .trn{font-size:18px;line-height:1.9}
+[dir=rtl] .explain{font-size:18px;line-height:2.05}
 .opts{display:grid;gap:10px}
 .opt{border:2px solid var(--line);background:var(--paper);border-radius:16px;padding:12px 16px;min-height:58px;font-size:18px;text-align:center}
 .opt .ar{font-size:26px}
@@ -135,11 +138,11 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 <header><div class="wrap">
  <a class="brand" href="#/"><span class="logo"><img src="logo-256.png" alt=""></span><span><b>Noor Academy</b><span>الْعَقِيدَةُ وَالْفِقْهُ</span></span></a>
  <nav class="nav" id="nav"></nav>
- <div class="lang" role="group" aria-label="Language"><button data-l="so">SO</button><button data-l="en">EN</button><button data-l="fr">FR</button></div>
+ <div class="lang" role="group" aria-label="Language"><button data-l="so">SO</button><button data-l="en">EN</button><button data-l="fr">FR</button><button data-l="ar">ع</button></div>
 </div></header>
 <main id="app"></main>
 <footer><div class="wrap" id="foot"></div></footer>
-<script src="data.js?v=5"></script>
+<script src="data.js?v=6"></script>
 <script>
 /* ---------- settings ---------- */
 const PASS=70;
@@ -167,9 +170,9 @@ AU.addEventListener('timeupdate',()=>{if(!isFinite(AU.duration))return;const [a,
 ['play','pause','loadedmetadata'].forEach(ev=>AU.addEventListener(ev,audUI));
 const SUPPORT='https://www.paypal.com/ncp/payment/WK5HG42TYSCLJ';
 const BOOK=[null,
- {c:'#1d4ed8',d:'#1e3a8a',ar:'ثَلاثَةُ الأُصُولِ',so:'Saddexda Aasaas',en:'Thalāthat al-Uṣūl',fr:'Thalāthat al-Uṣūl',k:{so:'Caqiido',en:'ʿAqīdah (belief)',fr:'ʿAqīda (croyance)'},
+ {c:'#1d4ed8',d:'#1e3a8a',ar:'ثَلاثَةُ الأُصُولِ',so:'Saddexda Aasaas',en:'Thalāthat al-Uṣūl',fr:'Thalāthat al-Uṣūl',k:{so:'Caqiido',en:'ʿAqīdah (belief)',fr:'ʿAqīda (croyance)',ar:'العقيدة'},sar:'الأصول الثلاثة التي يجب على كل مسلم معرفتها: ربك، ودينك، ونبيك ﷺ.',
   by:'محمد بن عبد الوهاب (ت ١٢٠٦هـ)',sso:'Saddexda aasaas ee qof kasta waa inuu ogaado: Rabbigaa, diintaada iyo Nabigaa ﷺ.',sen:'The three principles every Muslim must know: your Lord, your religion and your Prophet ﷺ.',sfr:'Les trois fondements que tout musulman doit connaître : ton Seigneur, ta religion et ton Prophète ﷺ.'},
- {c:'#0891b2',d:'#164e63',ar:'سَفِينَةُ النَّجَا',so:'Safiinatun-Najaa',en:'Safīnat an-Najā',fr:'Safīnat an-Najā',k:{so:'Fiqhi Shaafici',en:'Shāfiʿī fiqh',fr:'Fiqh chaféite'},
+ {c:'#0891b2',d:'#164e63',ar:'سَفِينَةُ النَّجَا',so:'Safiinatun-Najaa',en:'Safīnat an-Najā',fr:'Safīnat an-Najā',k:{so:'Fiqhi Shaafici',en:'Shāfiʿī fiqh',fr:'Fiqh chaféite',ar:'الفقه الشافعي'},sar:'فقه العبادات على مذهب الشافعي: الطهارة، والصلاة، والجنائز، والزكاة، والصيام.',
   by:'سالم بن سمير الحضرمي (ت ١٢٧١هـ)',sso:'Fiqhiga cibaadada madhabka Shaaficiga: daahirnimo, salaad, janaaso, sako iyo soon.',sen:'Shāfiʿī fiqh of worship: purification, prayer, funerals, zakah and fasting.',sfr:'Le fiqh chaféite de l’adoration : purification, prière, funérailles, zakat et jeûne.'}];
 const TC=['#1d4ed8','#0891b2','#0369a1','#0d9488','#db2777','#2563eb','#ea580c','#16a34a','#0e7490','#0284c7','#b91c1c','#ca8a04'];
 const T={
@@ -208,26 +211,39 @@ const T={
   certT:'Certificat',certN:'Ton nom',certP1:'Ce certificat est décerné à',certP2:'pour avoir terminé avec succès l’étude de',cert:'Imprimer le certificat',certLock:'Termine toutes les leçons de ce livre pour obtenir le certificat.',
   supT:'Soutenir Noor Academy',supP:'Ces applications sont gratuites pour tous. Si elles t’aident, tu peux soutenir notre travail par un don unique de 5 £.',supB:'Soutenir avec 5 £',
   srcU:'Explication résumée de : Sharḥ Thalāthat al-Uṣūl du cheikh Haytham ibn Muḥammad Sarḥān.',srcS:'Explication résumée de : Nayl ar-Rajāʾ bi-Sharḥ Safīnat an-Najāʾ du cheikh Aḥmad ibn ʿUmar ash-Shāṭirī.',audT:'🎧 Écouter le texte : lu par Dr ʿAbd al-ʿAzīz aṣ-Ṣīnī',audRep:'Répéter',audHint:'Ne joue que la partie du texte de cette leçon. Active 🔁 pour la répéter pendant la mémorisation ; 0,75× / 0,5× la ralentit.',audSrc:'Audio diffusé depuis le site du cheikh ʿAbd al-Muḥsin al-Qāsim',aboutT:'À propos de ces livres',aboutP:'Les textes arabes sont des œuvres classiques du domaine public. Thalāthat al-Uṣūl provient de Wikisource en arabe ; Safīnat an-Najā a été vérifié sur des éditions imprimées numérisées. Le chapitre du jeûne a été ajouté par le cheikh Muḥammad Nawawī al-Jāwī. Les traductions et tests sont un travail original de Noor Academy. Les explications résument avec nos mots deux commentaires : le cheikh Haytham Sarḥān (Thalāthat al-Uṣūl) et Nayl ar-Rajāʾ d’ash-Shāṭirī (Safīna). Pour une question de fiqh personnelle, demande à un enseignant.',
-  note:'Leçons originales de Noor Academy.',best:'Meilleur',bookDone:'leçons terminées'}};
+  note:'Leçons originales de Noor Academy.',best:'Meilleur',bookDone:'leçons terminées'},
+ ar:{home:'الرئيسية',prog:'التقدّم',lessons:'دروس',lesson:'الدرس',start:'ابدأ',locked:'مقفل',done:'مكتمل',
+  mt:'المتن',xp:'الشرح',voc:'الكلمات',test:'الاختبار',tap:'اضغط على كل بطاقة لترى معناها.',
+  mem:'🧠 احفظ',memOn:'🧠 الحفظ مفعّل',memHint:'الكلمات الذهبية مخفيّة. اقرأ المتن من حفظك، ثم اضغط على الفراغ لتتأكّد.',trOff:'إخفاء المعنى',trOn:'إظهار المعنى',
+  heroT:'العقيدة والفقه، درسًا درسًا',heroP:'متنان مشهوران: ثلاثة الأصول (في العقيدة) وسفينة النجا (في الفقه الشافعي). المتن العربي مع المعنى، والشرح، وبطاقات الكلمات، والحفظ، والاختبارات.',
+  q:'السؤال',of:'من',ok:'أحسنت! ✓',bad:'ليس صحيحًا. الجواب الصحيح: ',next:'التالي',score:'نتيجتك',pass:'أحسنت! نجحت، وفُتح الدرس التالي.',fail:'حاول مرة أخرى. تحتاج إلى '+PASS+'% للنجاح.',
+  again:'أعد المحاولة',back:'العودة إلى الدروس',nextL:'الدرس التالي',fill:'أكمل الفراغ في المتن:',mean:'ما معنى هذه الكلمة؟',
+  lockT:'هذا الدرس مقفل',lockSeq:'انجح أولًا في اختبار الدرس الذي قبله ('+PASS+'%).',close:'إغلاق',
+  openAll:'فتح كل الدروس (للمعلّم)',reset:'مسح التقدّم',resetQ:'هل تريد فعلًا مسح كل تقدّمك؟',
+  certT:'شهادة',certN:'اسمك',certP1:'تُمنح هذه الشهادة إلى',certP2:'لإتمامه دراسة',cert:'اطبع الشهادة',certLock:'أكمل كل دروس هذا الكتاب لتحصل على الشهادة.',
+  supT:'ادعم أكاديمية نور',supP:'هذه التطبيقات مجانية للجميع. إن نفعتك، يمكنك دعم عملنا بهدية واحدة قدرها ٥ جنيهات إسترلينية.',supB:'ادعم بـ ٥ £',
+  srcU:'الشرح ملخّص بأسلوبنا من: شرح ثلاثة الأصول للشيخ هيثم بن محمد سرحان.',srcS:'الشرح ملخّص من: نيل الرجاء بشرح سفينة النجاء للشيخ أحمد بن عمر الشاطري.',audT:'🎧 استمع إلى المتن بصوت د. عبد العزيز الصيني',audRep:'كرّر',audHint:'يُشغَّل جزء هذا الدرس فقط. فعّل 🔁 ليتكرّر أثناء الحفظ، و0.75× / 0.5× للإبطاء.',audSrc:'الصوت من موقع الشيخ عبد المحسن القاسم',aboutT:'عن هذين الكتابين',aboutP:'المتنان العربيان من التراث العام. ثلاثة الأصول مأخوذ من ويكي مصدر، وسفينة النجا رُوجع على طبعات مصوّرة. وباب الصيام زاده الشيخ محمد نووي الجاوي. المعاني والاختبارات عمل أصلي لأكاديمية نور، والشروح ملخّصة بأسلوبنا من شرح الشيخ هيثم سرحان (ثلاثة الأصول) ونيل الرجاء للشاطري (السفينة). وللأسئلة الفقهية الخاصة اسأل معلّمًا.',
+  noar:'الشرح العربي لهذا الكتاب قادم قريبًا إن شاء الله؛ يُعرض الآن بالإنجليزية.',
+  note:'دروس أصلية من أكاديمية نور.',best:'الأفضل',bookDone:'دروس مكتملة'}};
 /* ---------- state ---------- */
 const KEY='noor-mutun-v1';
 let S=Object.assign({lang:'so',pass:{},all:false,name:'',mem:false,notr:false},JSON.parse(localStorage.getItem(KEY)||'{}'));
 const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
 const t=k=>T[S.lang][k];
-const LI=()=>({so:0,en:1,fr:2})[S.lang];
+const LI=()=>({so:0,en:1,fr:2,ar:3})[S.lang];const isAR=()=>S.lang==='ar';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=s=>document.querySelector(s);
 const L=b=>BOOKS[b]||[];
 const done=(b,i)=>(S.pass[b+'-'+i]||0)>=PASS;
 const nDone=b=>L(b).filter((_,i)=>done(b,i)).length;
 const open_=(b,i)=>S.all||i===0||done(b,i-1);
-const lt=l=>l[S.lang], lt2=l=>S.lang==='en'?l.so:l.en;
+const lt=l=>isAR()?(l.ta||l.en):l[S.lang], lt2=l=>isAR()?'':S.lang==='en'?l.so:l.en;
 const bk=(B,k)=>B[k+S.lang]??B[k+'en'];
-const wt=w=>w[1+LI()], wt2=w=>S.lang==='en'?w[1]:w[2];
+const wt=w=>w[1+LI()], wt2=w=>isAR()?'':S.lang==='en'?w[1]:w[2];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 /* ---------- views ---------- */
 function nav(){const h=location.hash;$('#nav').innerHTML=`<a href="#/" class="${h==='#/prog'?'':'on'}">${t('home')}</a><a href="#/prog" class="${h==='#/prog'?'on':''}">${t('prog')}</a>`;
- document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));document.documentElement.lang=S.lang;
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));document.documentElement.lang=S.lang;document.documentElement.dir=isAR()?'rtl':'ltr';
  $('#foot').innerHTML=`Noor Academy · ${esc(t('note'))}`}
 function supBox(){return SUPPORT?`<div class="sup"><span class="h">❤</span><div><h2>${t('supT')}</h2><p>${t('supP')}</p></div><a class="btn gold" href="${SUPPORT}" target="_blank" rel="noopener">${t('supB')}</a></div>`:''}
 function bookCard(b,extra){const B=BOOK[b],n=L(b).length,d=nDone(b);
@@ -250,8 +266,8 @@ function vLesson(b,i){document.body.className='b'+b;const B=BOOK[b],l=L(b)[i],c=
  if(!open_(b,i)){setTimeout(()=>lockModal(b),0);return vBook(b)}
  const body=TAB==='mt'?`<div class="tools"><button class="btn sm ${S.mem?'on':''}" id="mem">${S.mem?t('memOn'):t('mem')}</button><button class="btn sm ghost" id="trt" style="color:var(--ink)">${S.notr?t('trOn'):t('trOff')}</button></div>
    ${AUD[b]?`<div class="card aud" id="ap"><div class="src">${t('audT')}</div><div class="ap"><button class="pp" id="pp" aria-label="play">▶</button><div class="bar" id="apbarw"><i id="apbar"></i></div><span class="tm" id="tm"></span></div><div class="apb"><button class="btn sm ghost ${AP.rep?'on':''}" id="rep" style="color:var(--ink)">🔁 ${t('audRep')}</button><span id="repn"></span><button class="btn sm ghost" id="spd" style="color:var(--ink)">${AP.rate}×</button><a class="audsrc" style="margin-left:auto" href="${AUD[b].page}" target="_blank" rel="noopener">${t('audSrc')} ↗</a></div><p class="hint" style="margin:6px 0 0">${t('audHint')}</p></div>`:''}
-   ${S.mem?`<p class="hint">${t('memHint')}</p>`:''}<div class="${S.mem?'hide':''} ${S.notr?'notr':''}" id="segs">${l.m.map(s=>`<div class="seg"><div class="matn">${s[0]}</div><div class="trn">${esc(s[1+LI()])}</div></div>`).join('')}</div>`
- :TAB==='xp'?`<div class="card explain"><div class="src">${t(b==1?'srcU':'srcS')}</div>${l.x[S.lang].replace(/<b>([^<]*[؀-ۿ][^<]*)<\/b>/g,'<b class="ar">$1</b>')}</div>`
+   ${S.mem?`<p class="hint">${t('memHint')}</p>`:''}<div class="${S.mem?'hide':''} ${S.notr?'notr':''}" id="segs">${l.m.map(s=>`<div class="seg"><div class="matn">${s[0]}</div><div class="trn" ${isAR()&&l.noar?'dir="ltr"':''}>${esc(s[1+LI()])}</div></div>`).join('')}</div>`
+ :TAB==='xp'?`<div class="card explain"><div class="src">${t(b==1?'srcU':'srcS')}</div>${isAR()&&l.noar?`<p class="hint">${t('noar')}</p><div dir="ltr" style="text-align:left">`:'<div>'}${isAR()&&!l.noar?l.x.ar:l.x[S.lang].replace(/<b>([^<]*[؀-ۿ][^<]*)<\/b>/g,'<b class="ar">$1</b>')}</div></div>`
  :TAB==='voc'?`<p class="hint">${t('tap')}</p><div class="vocab">${l.w.map((v,k)=>`<button class="flip" style="--tc:${TC[(i+k)%TC.length]}" onclick="this.classList.toggle('on')"><div class="in"><div class="fa"><span class="ar">${v[0]}</span></div><div class="fb"><div><b>${esc(wt(v))}</b><small>${esc(wt2(v))}</small></div></div></div></button>`).join('')}</div>`
  :`<div id="quiz"></div>`;
  const nx=TABS[TABS.indexOf(TAB)+1];
@@ -260,9 +276,9 @@ function vLesson(b,i){document.body.className='b'+b;const B=BOOK[b],l=L(b)[i],c=
  <section class="band" style="padding-top:8px"><div class="wrap"><div class="tabs">${TABS.map(k=>`<button class="${TAB===k?'on':''}" data-tab="${k}">${t(k)}</button>`).join('')}</div>${body}
  <div class="row" style="justify-content:space-between;margin-top:26px">${i>0?`<a class="btn ghost" href="#/b/${b}/${i-1}">← ${t('lesson')} ${i}</a>`:'<span></span>'}${nx?`<button class="btn" data-tab="${nx}">${t('next')} →</button>`:''}</div></div></section>`}
 /* ---------- test ---------- */
-function makeQuiz(b,i){const l=L(b)[i],li=LI(),allW=L(b).flatMap(x=>x.w),qs=[];
+function makeQuiz(b,i){const l=L(b)[i],li=LI(),qa=isAR()&&!l.noar,allW=L(b).flatMap(x=>x.w),qs=[];
  shuffle(l.f).slice(0,5).forEach(f=>qs.push({k:'fill',s:f[0],a:f[1][0],o:shuffle(f[1]),ar:true}));
- l.q.forEach(q=>{const o=q.o.map(x=>x[li]);qs.push({k:'q',s:q.q[li],a:o[0],o:shuffle(o),ar:false})});
+ l.q.forEach(q=>{const o=q.o.map(x=>x[li]);qs.push({k:'q',s:q.q[li],a:o[0],o:shuffle(o),ar:false,qa})});
  shuffle(l.w).slice(0,2).forEach(v=>{const seen=new Set([wt(v)]),others=shuffle(allW).filter(w=>{if(seen.has(wt(w)))return false;seen.add(wt(w));return true}).slice(0,2);
   qs.push({k:'mean',s:v[0],a:wt(v),o:shuffle([wt(v),...others.map(wt)]),ar:false,sar:true})});
  return shuffle(qs).slice(0,10)}
@@ -278,7 +294,7 @@ function drawQ(){const el=$('#quiz');if(!el)return;const {qs,n}=Q;
  const prompt=q.k==='fill'?t('fill'):q.k==='mean'?t('mean'):'';
  const s=q.k==='fill'?esc(q.s).replace('___','<span class="gap">&nbsp;</span>'):esc(q.s);
  el.innerHTML=`<div class="q"><div class="qhead"><span>${t('q')} ${n+1} ${t('of')} ${qs.length}</span><span>✓ ${Q.right}</span></div><div class="qbar"><i style="width:${n/qs.length*100}%"></i></div>
- <div class="card">${prompt?`<p class="qp">${prompt}</p>`:''}<div class="qs ${q.ar||q.sar?'':'lat'}">${s}</div>
+ <div class="card">${prompt?`<p class="qp">${prompt}</p>`:''}<div class="qs ${q.ar||q.sar?'':q.qa?'arq':'lat'}">${s}</div>
  <div class="opts">${q.o.map(o=>`<button class="opt" data-o="${esc(o)}">${q.ar?`<span class="ar">${esc(o)}</span>`:esc(o)}</button>`).join('')}</div><div class="fb" id="fb"></div>
  <div class="row" style="justify-content:flex-end;margin-bottom:0"><button class="btn" id="nx" hidden>${t('next')} →</button></div></div></div>`;
  el.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{if(Q.ans)return;Q.ans=true;const ok=btn.dataset.o===q.a;if(ok)Q.right++;
@@ -295,7 +311,7 @@ function vCert(b){document.body.className='b'+b;const B=BOOK[b],n=L(b).length,ok
  const d=new Date();
  return `<section class="band"><div class="wrap"><div class="row"><label>${t('certN')}: <input id="nm" value="${esc(S.name)}" style="font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)"></label><button class="btn gold" onclick="print()">${t('cert')}</button></div>
  <div class="cert"><img src="logo-256.png" alt="" width="80"><h2>Noor Academy</h2><p style="font-size:26px">شَهَادَةُ إِتْمَامٍ</p><p>${t('certP1')}</p><div class="nm" id="cn">${esc(S.name||'—')}</div><p>${t('certP2')}</p>
- <p style="font-size:32px">${B.ar}</p><p>${bk(B,'')} · ${n} ${t('lessons')}</p><p style="font-size:16px">${d.toLocaleDateString(S.lang==='fr'?'fr-FR':'en-GB')}</p></div></div></section>`}
+ <p style="font-size:32px">${B.ar}</p><p>${bk(B,'')} · ${n} ${t('lessons')}</p><p style="font-size:16px">${d.toLocaleDateString(S.lang==='fr'?'fr-FR':isAR()?'ar':'en-GB')}</p></div></div></section>`}
 function lockModal(b){document.querySelectorAll('.modal').forEach(x=>x.remove());const m=document.createElement('div');m.className='modal';
  m.innerHTML=`<div class="card"><div class="big">🔒</div><h2>${t('lockT')}</h2><p>${t('lockSeq')}</p><div class="row" style="justify-content:center"><button class="btn">${t('close')}</button></div></div>`;
  m.onclick=e=>{if(e.target===m||e.target.tagName==='BUTTON'){m.remove();location.hash='#/b/'+b}};document.body.append(m)}
@@ -303,7 +319,7 @@ function lockModal(b){document.querySelectorAll('.modal').forEach(x=>x.remove())
 function route(){document.querySelectorAll('.modal').forEach(x=>x.remove());const p=location.hash.replace(/^#\/?/,'').split('/');let h;
  if(p[0]==='b'&&BOOKS[p[1]]){const b=+p[1];h=p[2]!==undefined&&p[2]!==''?vLesson(b,+p[2]):vBook(b)}
  else if(p[0]==='prog')h=vProg();else if(p[0]==='cert'&&BOOKS[p[1]])h=vCert(+p[1]);else h=vHome();
- $('#app').innerHTML=h;nav();
+ $('#app').innerHTML=isAR()?h.replace(/[→←]/g,c=>c==='→'?'←':'→'):h;nav();
  document.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>{TAB=x.dataset.tab;route();scrollTo({top:0,behavior:'smooth'})});
  document.querySelectorAll('[data-cert]').forEach(x=>x.onclick=e=>{e.preventDefault();location.hash='#/cert/'+x.dataset.cert});
  if($('#quiz'))startQuiz(+p[1],+p[2]);
