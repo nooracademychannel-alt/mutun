@@ -276,7 +276,7 @@ function vProgNew(books){document.body.className='home';const P=progStats();
  <div class="two"><div class="card pg"><h3>${pt('l7')}</h3>${week}</div><div class="card pg"><h3>${pt('l4')}</h3>${heat}</div></div>
  <div class="card pg" style="margin-top:18px"><h3>${pt('tbl')}</h3>${tbl}</div>
  <p style="color:var(--muted);font-size:14px;margin:14px 4px 0">${pt('hint')}</p>
- <div class="row" style="margin-top:24px"><button class="btn ghost" id="all">${S.all?'✓ ':''}${t('openAll')}</button><button class="btn ghost" id="reset">${t('reset')}</button></div>${supBox()}</div></section>`}
+ <div class="row" style="margin-top:24px"><button class="btn ghost" id="reset">${t('reset')}</button></div>${supBox()}</div></section>`}
 
 const t=k=>T[S.lang][k];
 const LI=()=>({so:0,en:1,fr:2,ar:3})[S.lang];const isAR=()=>S.lang==='ar';
@@ -285,7 +285,7 @@ const $=s=>document.querySelector(s);
 const L=b=>BOOKS[b]||[];
 const done=(b,i)=>(S.pass[b+'-'+i]||0)>=PASS;
 const nDone=b=>L(b).filter((_,i)=>done(b,i)).length;
-const open_=(b,i)=>S.all||i===0||done(b,i-1);
+const open_=(b,i)=>true; // all lessons open (2026-12-21)
 const lt=l=>isAR()?(l.ta||l.en):l[S.lang], lt2=l=>isAR()?'':S.lang==='en'?l.so:l.en;
 const bk=(B,k)=>B[k+S.lang]??B[k+'en'];
 const wt=w=>w[1+LI()], wt2=w=>isAR()?'':S.lang==='en'?w[1]:w[2];
